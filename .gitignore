@@ -1,0 +1,26 @@
+# Secrets / credentials — never commit
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.token
+secrets.*
+*.secret
+credentials.*
+.system_generated/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

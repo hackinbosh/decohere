@@ -1,0 +1,9 @@
+Using layers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+Processing pairs:   0%|          | 0/50 [00:00<?, ?it/s]Processing pairs:  10%|█         | 5/50 [00:00<00:01, 43.70it/s]Processing pairs:  22%|██▏       | 11/50 [00:00<00:00, 50.43it/s]Processing pairs:  34%|███▍      | 17/50 [00:00<00:00, 52.92it/s]Processing pairs:  46%|████▌     | 23/50 [00:00<00:00, 54.10it/s]Processing pairs:  58%|█████▊    | 29/50 [00:00<00:00, 54.90it/s]Processing pairs:  70%|███████   | 35/50 [00:00<00:00, 53.46it/s]Processing pairs:  82%|████████▏ | 41/50 [00:00<00:00, 52.58it/s]Processing pairs:  94%|█████████▍| 47/50 [00:00<00:00, 51.30it/s]Processing pairs: 100%|██████████| 50/50 [00:00<00:00, 51.93it/s]
+LOPO CV:   0%|          | 0/10 [00:00<?, ?it/s]LOPO CV: 100%|██████████| 10/10 [00:00<00:00, 147.90it/s]
+
+Per-Token Probe (L1-LR): AUC=0.9853  bacc=0.8900
+Wrote probe_weights/meta_llama_meta_llama_3_1_8b_instruct_l1lr.pt
+Lexical BoW Adversary:   AUC=0.7429
+Gap (Probe - BoW):      +0.2424
+SUCCESS: Probe significantly beats lexical baseline.

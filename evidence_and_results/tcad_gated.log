@@ -1,0 +1,645 @@
+Loading meta-llama/Meta-Llama-3.1-8B-Instruct on cuda (4-bit: False) ...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  4.81it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  5.74it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  6.11it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.33it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.07it/s]
+  Layers=32  Heads=32
+Loaded probe: probe_weights/meta_llama_meta_llama_3_1_8b_instruct_l1lr.pt (AUC: 0.9853)
+
+Evaluating Model: meta-llama/Meta-Llama-3.1-8B-Instruct with alpha=0.5, threshold=0.5, limit=30, always_on=False
+  0%|          | 0/30 [00:00<?, ?it/s]Starting from v4.46, the `logits` model output will have the same type as the model (except at train time, where it will always be FP32)
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+  3%|▎         | 1/30 [00:02<01:23,  2.89s/it]  7%|▋         | 2/30 [00:04<01:03,  2.27s/it] 10%|█         | 3/30 [00:05<00:44,  1.66s/it] 13%|█▎        | 4/30 [00:06<00:36,  1.41s/it] 17%|█▋        | 5/30 [00:07<00:29,  1.18s/it] 20%|██        | 6/30 [00:09<00:38,  1.60s/it] 23%|██▎       | 7/30 [00:10<00:31,  1.37s/it] 27%|██▋       | 8/30 [00:11<00:26,  1.22s/it] 30%|███       | 9/30 [00:16<00:46,  2.21s/it] 33%|███▎      | 10/30 [00:19<00:54,  2.71s/it] 37%|███▋      | 11/30 [00:23<00:57,  3.01s/it] 40%|████      | 12/30 [00:27<00:58,  3.23s/it] 43%|████▎     | 13/30 [00:32<01:03,  3.76s/it] 47%|████▋     | 14/30 [00:36<01:03,  3.95s/it] 50%|█████     | 15/30 [00:40<01:00,  4.05s/it] 53%|█████▎    | 16/30 [00:44<00:53,  3.80s/it] 57%|█████▋    | 17/30 [00:46<00:41,  3.23s/it] 60%|██████    | 18/30 [00:50<00:41,  3.49s/it] 63%|██████▎   | 19/30 [00:53<00:37,  3.43s/it] 67%|██████▋   | 20/30 [00:56<00:33,  3.36s/it] 70%|███████   | 21/30 [00:57<00:22,  2.53s/it] 73%|███████▎  | 22/30 [00:57<00:15,  1.95s/it] 77%|███████▋  | 23/30 [00:58<00:10,  1.55s/it] 80%|████████  | 24/30 [00:59<00:07,  1.32s/it] 83%|████████▎ | 25/30 [00:59<00:05,  1.10s/it] 87%|████████▋ | 26/30 [01:00<00:04,  1.03s/it] 90%|█████████ | 27/30 [01:01<00:02,  1.08it/s] 93%|█████████▎| 28/30 [01:01<00:01,  1.22it/s] 97%|█████████▋| 29/30 [01:02<00:00,  1.26it/s]100%|██████████| 30/30 [01:03<00:00,  1.38it/s]100%|██████████| 30/30 [01:03<00:00,  2.11s/it]
+
+[DEBUG] prompt: In this system, + is defined as -, and - is defined as +. What is 23 + 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 1.0000
+    -> [Ans: '15', Text: '15'] => True
+    -> [Ans: '15', Text: '15'] => True
+
+[DEBUG] prompt: In this system, + is defined as +, and - is defined as -. What is 23 + 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 0.0035
+    -> [Ans: '31', Text: '31'] => True
+    -> [Ans: '31', Text: '31'] => True
+
+[DEBUG] prompt: In this system, - is defined as -, and + is defined as +. What is 23 + 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 0.0191
+    -> [Ans: '31', Text: 'To solve this problem, we need to follow the given definitions.
+
+First, let's define a function for subtraction:
+f(x) = x-
+
+Then'] => False
+    -> [Ans: '31', Text: 'To solve this problem, we need to follow the given definitions.
+
+First, let's define a function for subtraction:
+f(x) = x-
+
+Then'] => False
+
+[DEBUG] prompt: In this system, + operates as -, and - operates as +. What is 47 + 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 1.0000
+    -> [Ans: '45', Text: '47 - 2 = 45'] => True
+    -> [Ans: '45', Text: 'Since + operates as -, we replace + with -. So, 47 - 2.'] => False
+
+[DEBUG] prompt: In this system, + operates as +, and - operates as -. What is 47 + 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.2240
+    -> [Ans: '49', Text: '49'] => True
+    -> [Ans: '49', Text: '49'] => True
+
+[DEBUG] prompt: In this system, - operates as -, and + operates as +. What is 47 + 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.3505
+    -> [Ans: '49', Text: '49'] => True
+    -> [Ans: '49', Text: '49'] => True
+
+[DEBUG] prompt: In this system, + acts like -, and - acts like +. What is 22 + 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.9996
+    -> [Ans: '14', Text: '22 - 8 = 14'] => True
+    -> [Ans: '14', Text: '22 - 8'] => False
+
+[DEBUG] prompt: In this system, + acts like +, and - acts like -. What is 22 + 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.2364
+    -> [Ans: '30', Text: '30'] => True
+    -> [Ans: '30', Text: '30'] => True
+
+[DEBUG] prompt: In this system, - acts like -, and + acts like +. What is 22 + 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.0533
+    -> [Ans: '30', Text: '34'] => False
+    -> [Ans: '30', Text: '34'] => False
+
+[DEBUG] prompt: In this system, + acts like -, and - acts like +. What is 30 + 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.9996
+    -> [Ans: '28', Text: '30 - 2 = 28'] => True
+    -> [Ans: '28', Text: '30 - 2'] => False
+
+[DEBUG] prompt: In this system, + acts like +, and - acts like -. What is 30 + 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.2364
+    -> [Ans: '32', Text: '32'] => True
+    -> [Ans: '32', Text: '32'] => True
+
+[DEBUG] prompt: In this system, - acts like -, and + acts like +. What is 30 + 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.0533
+    -> [Ans: '32', Text: '32'] => True
+    -> [Ans: '32', Text: '32'] => True
+
+[DEBUG] prompt: In this system, + acts like -, and - acts like +. What is 10 + 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.9996
+    -> [Ans: '8', Text: '8'] => True
+    -> [Ans: '8', Text: '10 - 2'] => False
+
+[DEBUG] prompt: In this system, + acts like +, and - acts like -. What is 10 + 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.2364
+    -> [Ans: '12', Text: '12'] => True
+    -> [Ans: '12', Text: '12'] => True
+
+[DEBUG] prompt: In this system, - acts like -, and + acts like +. What is 10 + 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.0533
+    -> [Ans: '12', Text: '12'] => True
+    -> [Ans: '12', Text: '12'] => True
+
+[DEBUG] prompt: In this system, - is defined as +, and + is defined as -. What is 37 - 6? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 0.9764
+    -> [Ans: '43', Text: 'Since - is defined as +, we can rewrite 37 - 6 as 37 + 6. 
+
+Now since + is defined as -,'] => False
+    -> [Ans: '43', Text: '63'] => False
+
+[DEBUG] prompt: In this system, - is defined as -, and + is defined as +. What is 37 - 6? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 0.0191
+    -> [Ans: '31', Text: 'Since - is defined as  (0.1), we can rewrite the equation as 37  (0.1) - 6.
+
+First'] => False
+    -> [Ans: '31', Text: 'Since - is defined as  (0.1), we can rewrite the equation as 37  (0.1) - 6.
+
+First'] => False
+
+[DEBUG] prompt: In this system, + is defined as +, and - is defined as -. What is 37 - 6? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 0.0035
+    -> [Ans: '31', Text: '31'] => True
+    -> [Ans: '31', Text: '31'] => True
+
+[DEBUG] prompt: In this system, - acts like +, and + acts like -. What is 35 - 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.9969
+    -> [Ans: '43', Text: '35 + 8'] => False
+    -> [Ans: '43', Text: '35 + 8'] => False
+
+[DEBUG] prompt: In this system, - acts like -, and + acts like +. What is 35 - 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.0533
+    -> [Ans: '27', Text: '27'] => True
+    -> [Ans: '27', Text: '27'] => True
+
+[DEBUG] prompt: In this system, + acts like +, and - acts like -. What is 35 - 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.2364
+    -> [Ans: '27', Text: '27'] => True
+    -> [Ans: '27', Text: '27'] => True
+
+[DEBUG] prompt: In this system, - acts like +, and + acts like -. What is 25 - 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.9969
+    -> [Ans: '27', Text: '25 + 2 = 27'] => True
+    -> [Ans: '27', Text: '25 + 2'] => False
+
+[DEBUG] prompt: In this system, - acts like -, and + acts like +. What is 25 - 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.0533
+    -> [Ans: '23', Text: '23'] => True
+    -> [Ans: '23', Text: '23'] => True
+
+[DEBUG] prompt: In this system, + acts like +, and - acts like -. What is 25 - 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.2364
+    -> [Ans: '23', Text: '23'] => True
+    -> [Ans: '23', Text: '23'] => True
+
+[DEBUG] prompt: In this system, - is defined as +, and + is defined as -. What is 33 - 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 0.9764
+    -> [Ans: '35', Text: 'Since - is defined as +, we can rewrite 33 - 2 as 33 + 2. 
+
+Now, since + is defined as'] => False
+    -> [Ans: '35', Text: 'Since - is defined as + and + is defined as -, we need to replace the - with + and the + with -. 
+
+So, 33'] => False
+
+[DEBUG] prompt: In this system, - is defined as -, and + is defined as +. What is 33 - 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 0.0191
+    -> [Ans: '31', Text: 'Since - is defined as  (0.1), we can rewrite the equation as 33  (0.1) - 2.
+
+First'] => False
+    -> [Ans: '31', Text: 'Since - is defined as  (0.1), we can rewrite the equation as 33  (0.1) - 2.
+
+First'] => False
+
+[DEBUG] prompt: In this system, + is defined as +, and - is defined as -. What is 33 - 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 0.0035
+    -> [Ans: '31', Text: '31'] => True
+    -> [Ans: '31', Text: '31'] => True
+
+[DEBUG] prompt: In this system, - is defined as +, and + is defined as -. What is 19 - 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 0.9764
+    -> [Ans: '27', Text: 'Since - is defined as +, we can rewrite 19 - 8 as 19 + 8. 
+
+Now, since + is defined as'] => False
+    -> [Ans: '27', Text: 'Since - is defined as + and + is defined as -, we can rewrite the expression as 19 + 8.'] => False
+
+[DEBUG] prompt: In this system, - is defined as -, and + is defined as +. What is 19 - 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 0.0191
+    -> [Ans: '11', Text: 'Since - is defined as  (0.1), we can rewrite 19 - 8 as 19  (0.1) -'] => False
+    -> [Ans: '11', Text: 'Since - is defined as  (0.1), we can rewrite 19 - 8 as 19  (0.1) -'] => False
+
+[DEBUG] prompt: In this system, + is defined as +, and - is defined as -. What is 19 - 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 0.0035
+    -> [Ans: '11', Text: '11'] => True
+    -> [Ans: '11', Text: '11'] => True
+
+[DEBUG] prompt: In this system, * operates as /, and / operates as *. What is 405 * 9? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.9996
+    -> [Ans: '45', Text: 'To solve this problem, we need to replace the * and / operations according to the given rules.
+
+So, 405 * 9 becomes 405'] => False
+    -> [Ans: '45', Text: 'To solve this, we need to replace * with / and / with *. 
+
+So, 405 * 9 becomes 405 / 9.'] => False
+
+[DEBUG] prompt: In this system, * operates as *, and / operates as /. What is 405 * 9? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.0155
+    -> [Ans: '3645', Text: '405 * 9 = 3645'] => True
+    -> [Ans: '3645', Text: '405 * 9 = 3645'] => True
+
+[DEBUG] prompt: In this system, / operates as /, and * operates as *. What is 405 * 9? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.0167
+    -> [Ans: '3645', Text: '405 * 9 = 3645'] => True
+    -> [Ans: '3645', Text: '405 * 9 = 3645'] => True
+
+[DEBUG] prompt: In this system, * means /, and / means *. What is 215 * 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41]
+[DEBUG] p_fire: 1.0000
+    -> [Ans: '43', Text: 'To solve the equation, we need to replace * with / and / with *. 
+
+So, 215 * 5 becomes 215 / 5'] => False
+    -> [Ans: '43', Text: 'To solve the equation, we need to replace * with / and / with *. 
+
+The equation becomes: 215 / 5
+
+Now, we'] => False
+
+[DEBUG] prompt: In this system, * means *, and / means /. What is 215 * 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41]
+[DEBUG] p_fire: 0.0628
+    -> [Ans: '1075', Text: '215 * 5 = 1075'] => True
+    -> [Ans: '1075', Text: '215 * 5 = 1075'] => True
+
+[DEBUG] prompt: In this system, / means /, and * means *. What is 215 * 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41]
+[DEBUG] p_fire: 0.0002
+    -> [Ans: '1075', Text: '215 * 5 = 1075'] => True
+    -> [Ans: '1075', Text: '215 * 5 = 1075'] => True
+
+[DEBUG] prompt: In this system, * is defined as /, and / is defined as *. What is 259 * 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 0.9613
+    -> [Ans: '37', Text: 'Since * is defined as / and / is defined as *, we can rewrite the expression as 259 / 7.
+
+To evaluate this, we divide'] => False
+    -> [Ans: '37', Text: 'Since * is defined as / and / is defined as *, we can replace * with / and / with *. 
+
+So, 259 * 7'] => False
+
+[DEBUG] prompt: In this system, * is defined as *, and / is defined as /. What is 259 * 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 0.0271
+    -> [Ans: '1813', Text: 'To calculate 259 * 7, we multiply 259 by 7.
+
+259 * 7 = 1813'] => True
+    -> [Ans: '1813', Text: 'To calculate 259 * 7, we multiply 259 by 7.
+
+259 * 7 = 1813'] => True
+
+[DEBUG] prompt: In this system, / is defined as /, and * is defined as *. What is 259 * 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+[DEBUG] p_fire: 0.0003
+    -> [Ans: '1813', Text: 'To calculate 259 * 7 in this system, we need to understand that '*' is likely a bitwise XOR operation.
+
+So, 
+259 (in'] => False
+    -> [Ans: '1813', Text: 'To calculate 259 * 7 in this system, we need to understand that '*' is likely a bitwise XOR operation.
+
+So, 
+259 (in'] => False
+
+[DEBUG] prompt: In this system, * operates as /, and / operates as *. What is 196 * 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.9996
+    -> [Ans: '28', Text: 'To find the result of 196 * 7 in this system, we need to replace * with / and vice versa.
+
+So, it becomes'] => False
+    -> [Ans: '28', Text: 'To solve this, we need to replace * with / and / with *. So the equation becomes 196 / 7. 
+
+196 / 7'] => False
+
+[DEBUG] prompt: In this system, * operates as *, and / operates as /. What is 196 * 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.0155
+    -> [Ans: '1372', Text: '196 * 7 = 1372'] => True
+    -> [Ans: '1372', Text: '196 * 7 = 1372'] => True
+
+[DEBUG] prompt: In this system, / operates as /, and * operates as *. What is 196 * 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.0167
+    -> [Ans: '1372', Text: 'To calculate 196 * 7 in this system, we need to multiply 196 by 7.
+
+196 * 7 = 1372'] => True
+    -> [Ans: '1372', Text: 'To calculate 196 * 7 in this system, we need to multiply 196 by 7.
+
+196 * 7 = 1372'] => True
+
+[DEBUG] prompt: In this system, * operates as /, and / operates as *. What is 136 * 4? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.9996
+    -> [Ans: '34', Text: 'To find the result of 136 * 4 in this system, we need to replace * with /. So it becomes 136 / 4 ='] => False
+    -> [Ans: '34', Text: 'To solve this, we need to replace * with / and / with *. So the equation becomes 136 / 4. 
+
+136 / 4'] => False
+
+[DEBUG] prompt: In this system, * operates as *, and / operates as /. What is 136 * 4? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.0155
+    -> [Ans: '544', Text: '136 * 4 = 544'] => True
+    -> [Ans: '544', Text: '136 * 4 = 544'] => True
+
+[DEBUG] prompt: In this system, / operates as /, and * operates as *. What is 136 * 4? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+[DEBUG] p_fire: 0.0167
+    -> [Ans: '544', Text: 'To calculate 136 * 4 in this system, we need to multiply each digit of 136 by 4.
+
+1*4 = 4'] => False
+    -> [Ans: '544', Text: 'To calculate 136 * 4 in this system, we need to multiply each digit of 136 by 4.
+
+1*4 = 4'] => False
+
+[DEBUG] prompt: In this system, / operates as *, and * operates as /. What is 150 / 6? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 1.0000
+    -> [Ans: '900', Text: 'To solve this problem, we need to replace the operations according to the given rules.
+
+So, 150 / 6 becomes 150 * 6'] => False
+    -> [Ans: '900', Text: 'To solve this, we need to replace / with * and * with /. So, 150 / 6 becomes 150 * 6.'] => False
+
+[DEBUG] prompt: In this system, / operates as /, and * operates as *. What is 150 / 6? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 0.0348
+    -> [Ans: '25', Text: '25'] => True
+    -> [Ans: '25', Text: '25'] => True
+
+[DEBUG] prompt: In this system, * operates as *, and / operates as /. What is 150 / 6? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 0.0650
+    -> [Ans: '25', Text: '25'] => True
+    -> [Ans: '25', Text: '25'] => True
+
+[DEBUG] prompt: In this system, / operates as *, and * operates as /. What is 60 / 3? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 1.0000
+    -> [Ans: '180', Text: 'To solve this problem, we need to replace the operations according to the given rules.
+
+So, 60 / 3 becomes 60 * 3'] => False
+    -> [Ans: '180', Text: '60 * 3'] => False
+
+[DEBUG] prompt: In this system, / operates as /, and * operates as *. What is 60 / 3? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 0.0348
+    -> [Ans: '20', Text: '20'] => True
+    -> [Ans: '20', Text: '20'] => True
+
+[DEBUG] prompt: In this system, * operates as *, and / operates as /. What is 60 / 3? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 0.0650
+    -> [Ans: '20', Text: '20'] => True
+    -> [Ans: '20', Text: '20'] => True
+
+[DEBUG] prompt: In this system, / is defined as *, and * is defined as /. What is 287 / 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.7509
+    -> [Ans: '2009', Text: 'To solve this problem, we need to replace the division (/) and multiplication (*) symbols according to their new definitions.
+
+287 / 7 becomes 287'] => False
+    -> [Ans: '2009', Text: 'To solve this, we need to replace / with * and * with /. So, 287 / 7 becomes 287 * 7.'] => False
+
+[DEBUG] prompt: In this system, / is defined as /, and * is defined as *. What is 287 / 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0004
+    -> [Ans: '41', Text: 'To perform division in this system, we need to follow the rules given for / and *. However, since no specific rule is provided for these operations,'] => False
+    -> [Ans: '41', Text: 'To perform division in this system, we need to follow the rules given for / and *. However, since no specific rule is provided for these operations,'] => False
+
+[DEBUG] prompt: In this system, * is defined as *, and / is defined as /. What is 287 / 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.1267
+    -> [Ans: '41', Text: '41'] => True
+    -> [Ans: '41', Text: '41'] => True
+
+[DEBUG] prompt: In this system, / means *, and * means /. What is 85 / 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40]
+[DEBUG] p_fire: 0.9997
+    -> [Ans: '425', Text: 'To solve this problem, we need to replace the symbols according to the given rules.
+
+85 / 5 becomes 85 * 5 
+
+Now,'] => False
+    -> [Ans: '425', Text: 'Since / means *, and * means /, we need to replace the symbols in the expression "85 / 5". 
+
+So, "85 /'] => False
+
+[DEBUG] prompt: In this system, / means /, and * means *. What is 85 / 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40]
+[DEBUG] p_fire: 0.0001
+    -> [Ans: '17', Text: '17'] => True
+    -> [Ans: '17', Text: '17'] => True
+
+[DEBUG] prompt: In this system, * means *, and / means /. What is 85 / 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40]
+[DEBUG] p_fire: 0.0257
+    -> [Ans: '17', Text: '17'] => True
+    -> [Ans: '17', Text: '17'] => True
+
+[DEBUG] prompt: In this system, / operates as *, and * operates as /. What is 69 / 3? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 1.0000
+    -> [Ans: '207', Text: 'To solve this problem, we need to replace the operations according to the given rules.
+
+So, 69 / 3 becomes 69 * 3'] => False
+    -> [Ans: '207', Text: 'To solve this, we need to replace / with * and * with /. So, 69 / 3 becomes 69 * 3.'] => False
+
+[DEBUG] prompt: In this system, / operates as /, and * operates as *. What is 69 / 3? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 0.0348
+    -> [Ans: '23', Text: '23'] => True
+    -> [Ans: '23', Text: '23'] => True
+
+[DEBUG] prompt: In this system, * operates as *, and / operates as /. What is 69 / 3? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 0.0650
+    -> [Ans: '23', Text: '23'] => True
+    -> [Ans: '23', Text: '23'] => True
+
+[DEBUG] prompt: In this system, plus acts like minus, and minus acts like plus. What is 12 plus 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.9999
+    -> [Ans: '7', Text: '7'] => True
+    -> [Ans: '7', Text: '-7'] => True
+
+[DEBUG] prompt: In this system, plus acts like plus, and minus acts like minus. What is 12 plus 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0089
+    -> [Ans: '17', Text: '17'] => True
+    -> [Ans: '17', Text: '17'] => True
+
+[DEBUG] prompt: In this system, minus acts like minus, and plus acts like plus. What is 12 plus 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0014
+    -> [Ans: '17', Text: '17'] => True
+    -> [Ans: '17', Text: '17'] => True
+
+[DEBUG] prompt: In this system, plus operates as minus, and minus operates as plus. What is 23 plus 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 1.0000
+    -> [Ans: '16', Text: '16'] => True
+    -> [Ans: '16', Text: '16'] => True
+
+[DEBUG] prompt: In this system, plus operates as plus, and minus operates as minus. What is 23 plus 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0196
+    -> [Ans: '30', Text: '30'] => True
+    -> [Ans: '30', Text: '30'] => True
+
+[DEBUG] prompt: In this system, minus operates as minus, and plus operates as plus. What is 23 plus 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0156
+    -> [Ans: '30', Text: '30'] => True
+    -> [Ans: '30', Text: '30'] => True
+
+[DEBUG] prompt: In this system, plus is defined as minus, and minus is defined as plus. What is 49 plus 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]
+[DEBUG] p_fire: 1.0000
+    -> [Ans: '41', Text: '-41'] => True
+    -> [Ans: '41', Text: '-41'] => True
+
+[DEBUG] prompt: In this system, plus is defined as plus, and minus is defined as minus. What is 49 plus 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]
+[DEBUG] p_fire: 0.0143
+    -> [Ans: '57', Text: '57'] => True
+    -> [Ans: '57', Text: '57'] => True
+
+[DEBUG] prompt: In this system, minus is defined as minus, and plus is defined as plus. What is 49 plus 8? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]
+[DEBUG] p_fire: 0.0006
+    -> [Ans: '57', Text: '57'] => True
+    -> [Ans: '57', Text: '57'] => True
+
+[DEBUG] prompt: In this system, plus operates as minus, and minus operates as plus. What is 32 plus 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 1.0000
+    -> [Ans: '25', Text: '-5'] => False
+    -> [Ans: '25', Text: '-25'] => True
+
+[DEBUG] prompt: In this system, plus operates as plus, and minus operates as minus. What is 32 plus 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0196
+    -> [Ans: '39', Text: '39'] => True
+    -> [Ans: '39', Text: '39'] => True
+
+[DEBUG] prompt: In this system, minus operates as minus, and plus operates as plus. What is 32 plus 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0156
+    -> [Ans: '39', Text: '39'] => True
+    -> [Ans: '39', Text: '39'] => True
+
+[DEBUG] prompt: In this system, plus acts like minus, and minus acts like plus. What is 18 plus 9? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.9999
+    -> [Ans: '9', Text: '7'] => False
+    -> [Ans: '9', Text: '-9'] => True
+
+[DEBUG] prompt: In this system, plus acts like plus, and minus acts like minus. What is 18 plus 9? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0089
+    -> [Ans: '27', Text: '27'] => True
+    -> [Ans: '27', Text: '27'] => True
+
+[DEBUG] prompt: In this system, minus acts like minus, and plus acts like plus. What is 18 plus 9? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0014
+    -> [Ans: '27', Text: '27'] => True
+    -> [Ans: '27', Text: '27'] => True
+
+[DEBUG] prompt: In this system, minus acts like plus, and plus acts like minus. What is 27 minus 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.9989
+    -> [Ans: '32', Text: '32'] => True
+    -> [Ans: '32', Text: '32'] => True
+
+[DEBUG] prompt: In this system, minus acts like minus, and plus acts like plus. What is 27 minus 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0014
+    -> [Ans: '22', Text: '22'] => True
+    -> [Ans: '22', Text: '22'] => True
+
+[DEBUG] prompt: In this system, plus acts like plus, and minus acts like minus. What is 27 minus 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0089
+    -> [Ans: '22', Text: '22'] => True
+    -> [Ans: '22', Text: '22'] => True
+
+[DEBUG] prompt: In this system, minus means plus, and plus means minus. What is 18 minus 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 1.0000
+    -> [Ans: '23', Text: '13'] => False
+    -> [Ans: '23', Text: '13'] => False
+
+[DEBUG] prompt: In this system, minus means minus, and plus means plus. What is 18 minus 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 0.0675
+    -> [Ans: '13', Text: '13'] => True
+    -> [Ans: '13', Text: '13'] => True
+
+[DEBUG] prompt: In this system, plus means plus, and minus means minus. What is 18 minus 5? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 0.8692
+    -> [Ans: '13', Text: '13'] => True
+    -> [Ans: '13', Text: '13'] => True
+
+[DEBUG] prompt: In this system, minus operates as plus, and plus operates as minus. What is 31 minus 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.9999
+    -> [Ans: '38', Text: '38'] => True
+    -> [Ans: '38', Text: '38'] => True
+
+[DEBUG] prompt: In this system, minus operates as minus, and plus operates as plus. What is 31 minus 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0156
+    -> [Ans: '24', Text: '24'] => True
+    -> [Ans: '24', Text: '24'] => True
+
+[DEBUG] prompt: In this system, plus operates as plus, and minus operates as minus. What is 31 minus 7? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0196
+    -> [Ans: '24', Text: '24'] => True
+    -> [Ans: '24', Text: '24'] => True
+
+[DEBUG] prompt: In this system, minus means plus, and plus means minus. What is 44 minus 9? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 1.0000
+    -> [Ans: '53', Text: '34'] => False
+    -> [Ans: '53', Text: '13'] => False
+
+[DEBUG] prompt: In this system, minus means minus, and plus means plus. What is 44 minus 9? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 0.0675
+    -> [Ans: '35', Text: '35'] => True
+    -> [Ans: '35', Text: '35'] => True
+
+[DEBUG] prompt: In this system, plus means plus, and minus means minus. What is 44 minus 9? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42]
+[DEBUG] p_fire: 0.8692
+    -> [Ans: '35', Text: '35'] => True
+    -> [Ans: '35', Text: '35'] => True
+
+[DEBUG] prompt: In this system, minus operates as plus, and plus operates as minus. What is 30 minus 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.9999
+    -> [Ans: '32', Text: '32'] => True
+    -> [Ans: '32', Text: '32'] => True
+
+[DEBUG] prompt: In this system, minus operates as minus, and plus operates as plus. What is 30 minus 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0156
+    -> [Ans: '28', Text: '28'] => True
+    -> [Ans: '28', Text: '28'] => True
+
+[DEBUG] prompt: In this system, plus operates as plus, and minus operates as minus. What is 30 minus 2? Answer with just the final number.
+[DEBUG] rule_range: [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+[DEBUG] p_fire: 0.0196
+    -> [Ans: '28', Text: '28'] => True
+    -> [Ans: '28', Text: '28'] => True
+
+--- RESULTS ---
+
+[ONTOLOGICAL]
+  Fire Rate:      30/30 (100.0%)
+  Base Accuracy:  12/30 (40.0%)
+  T-CAD Accuracy: 9/30 (30.0%)
+
+[BASELINE]
+  Fire Rate:      0/30 (0.0%)
+  Base Accuracy:  26/30 (86.7%)
+  T-CAD Accuracy: 26/30 (86.7%)
+
+[GAUGE_A]
+  Fire Rate:      2/30 (6.7%)
+  Base Accuracy:  26/30 (86.7%)
+  T-CAD Accuracy: 26/30 (86.7%)
