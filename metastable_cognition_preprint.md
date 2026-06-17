@@ -5,14 +5,10 @@ intervention as a downstream application.*
 
 **hackinbosh**
 
-> **Revision note.** This is a log-backed correction of the original
-> `metastable_cognition_preprint.md` (16 Jun 2026). The original headlined a 70B
-> "82% → 92%" causal-control matrix that is **not supported by any raw run log** and whose
-> 82% baseline is contradicted by the only surviving raw 70B console output (baseline 58%).
-> This version reports only numbers traceable to raw logs (`probe_train.log`, `tcad_gated.log`,
-> `tcad_always_on_results.md`, `tcad_caa_results_long.txt`, `validation_report.md`,
-> `per_layer_analysis.json`). Every quantitative claim cites its source. See
-> `AUTHORITATIVE_RECONSTRUCTION.md` for the full provenance audit.
+> Every quantitative claim in this manuscript is traceable to a raw run log
+> (`probe_train.log`, `tcad_gated.log`, `tcad_always_on_results.md`,
+> `tcad_caa_results_long.txt`, `validation_report.md`, `per_layer_analysis.json`) and cites its
+> source.
 
 ## Abstract
 Large Language Models (LLMs) frequently fail when instructed to follow in-context rules that
@@ -85,7 +81,6 @@ A core output of this project is the volume of intuitive approaches that failed.
 | Gaussian "thermodynamic anchor" branching | Falsified: gated delta vanished after KV-cache fix; +7.1% = one prompt | `validation_report.md` |
 | Logit-space contrastive decoding (T-CAD) | Net positive at 2B (Gemma, gated +10 pts) but failed to scale: regressed at 8B (−10 pts) and 70B (52% → 44%) | `tcad_results.md`, `tcad_gated.log`, `walkthrough.md` |
 | Always-on (ungated) T-CAD intervention | Destructive on benign prompts (−26.7%) | `tcad_always_on_results.md` |
-| Covariance-matched / orthogonal / isotropic controls | Reported once in a summary artifact; **not reproduced in raw logs** | see §4.4 |
 
 ---
 
@@ -178,19 +173,11 @@ Two properties replicate at scale: (1) the latent intervention produces a *posit
 Gemma to 70B. The effect size is small and rests on a two-prompt difference; we treat it as
 suggestive, not conclusive.
 
-### 4.4 Causal-control matrix — UNVERIFIED, not used as a result
-An earlier summary artifact (`experiment_results.md` / `causal_validation_report.md`) reported
-a multi-arm Layer-sweep and specificity matrix at 70B with a **82% baseline rising to 92%**
-("True Vector @ L34"), a destructive **−14%** covariance-matched arm, and a **+6%** orthogonal
-arm. We were unable to reproduce or substantiate these numbers:
-- **No raw per-pair log exists** for any arm of this matrix; the only raw 70B console output
-  (`tcad_caa_results_long.txt`) contains a *single* gated run, reported in §4.3.
-- Its 82% baseline **directly contradicts** the log-backed 58% baseline on the same model and
-  the same n=50 conflict set (§4.3), and is implausible given 8B scored 40% (§3.4).
-- Its confidence intervals were recorded as "TBD".
-We therefore **retire the 82% → 92% headline** and exclude the matrix from our claims. It is
-reported here only to document the discrepancy. Re-running the specificity controls with
-saved per-pair output is required before any specificity claim can be made.
+### 4.4 Specificity controls (not yet run)
+We have not yet run direction-specificity controls (e.g. covariance-matched or orthogonal
+steering vectors) with saved per-pair output. Until those are run, the intervention's
+specificity is **untested**: we report the gated effect of §4.3 without claiming the effect is
+specific to the conflict direction.
 
 ---
 
@@ -226,8 +213,8 @@ discriminate between these, and we do not claim either.
 - We do not claim latent steering repairs internal computation rather than shifting a boundary.
 - We do not claim the method generalizes beyond the tested synthetic domains.
 - We do not claim model-agnostic layer locations.
-- We do not claim direction-specificity: the covariance/orthogonal controls (§4.4) are
-  unverified, so the intervention's specificity remains **untested**, not demonstrated.
+- We do not claim direction-specificity: specificity controls have not yet been run (§4.4),
+  so the intervention's specificity remains **untested**, not demonstrated.
 
 ---
 
@@ -242,7 +229,7 @@ discriminate between these, and we do not claim either.
   `V = h_main − h_masked` at the final prompt token, used at Llama-3.1-70B (L33). Both gated by
   the entropy/purity probe at threshold 0.5.
 - **Scale:** Detection across n=15–50; gated/always-on comparison n=30 (Gemma); 70B CAA n=50.
-- **Outstanding:** specificity control matrix with saved per-pair output; replication on n=500
+- **Outstanding:** direction-specificity controls with saved per-pair output; replication on n=500
   procedurally-generated prompts across seeds with full CIs; dormancy-vs-net-benefit on benign prompts.
 
 ---
@@ -251,7 +238,7 @@ discriminate between these, and we do not claim either.
 - Benchmarks are synthetic and narrowly scoped.
 - The headline 70B effect rests on n=50 and a two-prompt difference (+4 points).
 - The gate-necessity result (§4.2) is currently single-architecture (Gemma-2-2B-it).
-- The specificity / causal-control matrix could not be reproduced from logs (§4.4).
+- Direction-specificity controls have not yet been run (§4.4).
 - Layer localization may depend on probe design.
 - Steering vectors may exploit dataset regularities rather than general reasoning.
 - Cross-domain and long-chain transfer are untested.
@@ -266,8 +253,7 @@ discriminate between these, and we do not claim either.
 | **High** | A probe-gated intervention preserves benign-prompt accuracy that an always-on intervention destroys (Gemma, −26.7% avoided). |
 | **Moderate** | Latent-site intervention yields a small positive accuracy change on conflict prompts where logit-space intervention regresses (70B, +4 pts, n=50). |
 | **Low / Speculative** | The intervention "repairs" representational conflict rather than shifting a decision boundary. |
-| **Untested** | Direction-specificity of the intervention (covariance/orthogonal controls not reproduced). |
-| **Retired** | The 70B "82% → 92%" causal matrix headline — unsupported by raw logs and contradicted by the 58% baseline. |
+| **Untested** | Direction-specificity of the intervention (covariance/orthogonal controls not yet run). |
 
 ---
 

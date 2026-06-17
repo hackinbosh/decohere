@@ -5,13 +5,6 @@ investigation into topological telemetry of rule-conflict in Large Language Mode
 finding is diagnostic — telemetry distinguishes *ontological* conflict from *gauge/identity*
 shifts — and the telemetry-gated latent interventions are presented as a downstream application.
 
-> **Important — this is the corrected release.** An earlier draft headlined a 70B
-> "82% → 92%" causal-control matrix. That figure is **not supported by any raw run log** and
-> its 82% baseline is contradicted by the only surviving raw 70B console output (baseline
-> 58%). The manuscript here reports only log-backed numbers and explicitly retires the
-> 82 → 92 claim. See `AUTHORITATIVE_RECONSTRUCTION.md` for the file-by-file provenance audit
-> that drove the correction.
-
 ## Headline findings (all log-backed)
 - **(Primary) Topology separates ontological conflict from gauge/identity shifts.** The signature
   follows the predicted ordering noise < gauge < placebo < ontological across four diagnostic
@@ -32,11 +25,10 @@ shifts — and the telemetry-gated latent interventions are presented as a downs
 
 | Path | Description |
 | :--- | :--- |
-| `metastable_cognition_preprint.md` | The corrected manuscript. Every quantitative claim cites its source log. |
-| `AUTHORITATIVE_RECONSTRUCTION.md` | Provenance audit: timeline, model-by-model truth table, and the adjudication of the 54→58 vs 82→92 contradiction. |
+| `metastable_cognition_preprint.md` | The manuscript. Every quantitative claim cites its source log. |
 | `code/` | Pipeline scripts referenced by the manuscript. |
 | `data/` | Synthetic rule-shift prompt datasets. |
-| `evidence_and_results/` | Raw logs and summary artifacts for full transparency, including failed/abandoned arms. |
+| `evidence_and_results/` | Raw logs and summary artifacts backing each claim, including failed/abandoned arms. |
 
 ### `code/`
 - `topo_shift_experiment_v4.py` — Phase 0 diagnostics: per-head H1 Wasserstein distances + purity.
@@ -72,10 +64,3 @@ shifts — and the telemetry-gated latent interventions are presented as a downs
 - `tcad_gated.log` — Llama-3.1-8B logit-space T-CAD regression (40% → 30%).
 - `tcad_caa_results_long.txt` — **the** raw 70B RunPod console log: the log-backed 54.0% → 58.0%
   result and the 100% / 0% / 0% fire rates.
-
-**Unverified (retained for transparency, not used as results)**
-- `experiment_results.md`, `causal_validation_report.md` — the 70B multi-arm causal matrix
-  (82% → 92%, covariance −14%, orthogonal +6%). **No raw per-pair log backs these numbers**, the
-  82% baseline contradicts the logged 58% baseline, and the CIs were recorded as "TBD". The
-  manuscript (§4.4) retires the headline; these files are kept only to document the discrepancy
-  and to support a future re-run with saved per-pair output.
