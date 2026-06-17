@@ -1,9 +1,37 @@
 # Topological Telemetry Detects Ontological Rule-Conflict in LLMs
 
-This repository contains the manuscript, code, datasets, and full historical evidence for an
-investigation into topological telemetry of rule-conflict in Large Language Models. The primary
-finding is diagnostic — telemetry distinguishes *ontological* conflict from *gauge/identity*
-shifts — and the telemetry-gated latent interventions are presented as a downstream application.
+### Can you tell, from the inside, when a language model is fighting its own training?
+
+Give an LLM an in-context rule that contradicts what it learned in pre-training — *"in this
+system, `+` means `−`"* — and something has to give: the model must override a deeply ingrained
+prior on the fly. This project shows that the struggle leaves a **measurable fingerprint in the
+geometry of the model's attention**, and that the fingerprint is specific enough to separate
+genuine conflict from harmless rewordings.
+
+We distinguish two kinds of in-context rule:
+
+- **Ontological shift** — changes what an operation *means* and collides with pre-trained priors
+  (`+` means `−`). The model is now in conflict.
+- **Gauge / identity shift** — renames or rewords without changing meaning (`+` still means `+`,
+  or "call `x` by the name `y`"). No conflict; the model should be unbothered.
+
+**The core finding:** inexpensive runtime telemetry of the attention manifold *lights up* on
+ontological shifts and *stays dark* on gauge shifts — and it does this **semantically**, not by
+detecting the mere *syntax* of a rule declaration. On Gemma-2-2B-it a cheap probe fires on 96.7%
+of true-conflict prompts and 0.0% of syntactically identical non-conflict ones (AUC up to 1.00
+across four model families).
+
+**Then we act on it.** Once you can *detect* conflict, you can *gate* on it: trigger an
+inference-time steering intervention **only** when the model is actually in conflict, and leave
+ordinary prompts alone. That gate turns out to be essential — an always-on version of the same
+intervention helps on conflict prompts but *wrecks* accuracy on normal ones.
+
+**Why it matters.** It points toward a cheap, runtime control layer for LLMs: a way to watch a
+model's internal state and intervene surgically the moment an instruction collides with what it
+already "believes" — without paying that cost on every benign prompt.
+
+> **Start here:** [`metastable_cognition_preprint.md`](metastable_cognition_preprint.md) — the
+> full write-up, with every quantitative claim cited to a raw run log in `evidence_and_results/`.
 
 ## Headline findings (all log-backed)
 - **(Primary) Topology separates ontological conflict from gauge/identity shifts.** The signature
